@@ -18,7 +18,7 @@ def view_patients():
 
 
 def add_patient():
-    pass
+    print("Hello Nezar!")
 
 
 def remove_patient():
