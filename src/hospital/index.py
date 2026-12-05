@@ -14,7 +14,7 @@ def display_menu():
 
 
 def view_patients():
-    pass
+    print("Hello Ahmed!")
 
 
 def add_patient():
