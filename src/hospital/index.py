@@ -24,7 +24,64 @@ def remove_patient():
 
 
 def update_patient():
-    pass
+    x = input("Enter Patient ID: ")
+   filename = x + ".json"
+
+   import os
+
+   if os.path.exists(filename):
+
+       with open(filename, 'r') as file:
+           patient = json.load(file)
+
+       print(patient)
+
+       print("\nWhat do you want to update?")
+       print("1. Full Name")
+       print("2. Age")
+       print("3. Phone")
+       print("4. Email")
+       print("5. Address")
+       print("6. Health State")
+
+       choice = input("Enter your choice: ")
+
+       if choice == "1":
+           new_name = input("Enter new name: ")
+           if new_name.strip():
+               patient["fallname"] = new_name
+
+       elif h == "2":
+           new_age = int(input("Enter new age: "))
+           if new_age>0:
+               patient["age"] = int(new_age)
+           else:
+               print("Invalid age!")
+
+       elif h == "3":
+           patient["phone"] = input("Enter new phone: ")
+
+       elif h == "4":
+           new_email = input("Enter new email: ")
+           patient["email"] = new_email
+
+       elif h == "5":
+           patient["address"] = input("Enter new address: ")
+
+       elif h == "6":
+           patient["health_state"] = input("Enter new health state: ")
+
+       else:
+           print("Invalid choice!")
+
+       if h in ["1", "2", "3", "4", "5", "6"]:
+           with open(filename, 'w') as file:
+               json.dump(patient, file, indent=4)
+
+           print("Patient updated successfully!")
+
+   else:
+       print("Patient not found!")
 
 
 def view_visit_history():
