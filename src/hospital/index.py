@@ -1,5 +1,10 @@
 import sys
+import json
+import os
 from Models import Patient, Visit
+
+DATA_FILE = os.path.join(os.path.dirname(__file__), "data.json")
+
 visits = []
 patients = []
 def display_menu():
@@ -175,10 +180,89 @@ def add_visit():
 
     print("Patient not found.")
 
+
 def save_records():
-    pass
+    try:
+        data = {
+            "patients": [],
+            "visits": []
+        }
+
+        for p in patients:
+            data["patients"].append(p.to_dict())
+
+        for v in visits:
+            data["visits"].append(v.to_dict())
+
+        with open(DATA_FILE, "w") as file:
+            json.dump(data, file, indent=4)
+
+        print("Records saved successfully.")
+
+    except OSError:
+        print("Error saving records.")
+
 def load_records():
-    pass
+    try:
+        with open(DATA_FILE, "r") as file:
+            data = json.load(file)
+
+        loaded_patients = []
+        loaded_visits = []
+
+        # Load patients
+        for p in data["patients"]:
+            patient = Patient(
+                p["patientName"],
+                p["phoneNumber"],
+                p["emergencyContact"],
+                p["email"],
+                p["age"],
+                p["address"],
+                p["healthStatus"],
+                p["gender"],
+                p["patientId"]
+            )
+
+            loaded_patients.append(patient)
+
+        # Load visits
+        for v in data["visits"]:
+            visit = Visit(
+                v["patientId"],
+                v["visitReason"],
+                v["visitorName"],
+                v["visitDate"],
+                v["visitNotes"],
+                v["visitId"]
+            )
+
+            loaded_visits.append(visit)
+
+        # Replace existing records
+        patients.clear()
+        visits.clear()
+
+        for p in loaded_patients:
+            patients.append(p)
+
+        for v in loaded_visits:
+            visits.append(v)
+
+        print("Records loaded successfully.")
+
+    except FileNotFoundError:
+        print("No saved records found.")
+
+    except json.JSONDecodeError:
+        print("Error: Invalid JSON file.")
+
+    except (KeyError, TypeError):
+        print("Error: Invalid record structure.")
+
+    except OSError:
+        print("Error loading records.")
+
 
 
 def handle_choices():
@@ -206,8 +290,11 @@ def handle_choices():
             print("Invalid options, Please try again.")
 
 def main():
+    load_records()
+
     while True:
         display_menu()
         handle_choices()
+
 if __name__ == "__main__":
     main()
