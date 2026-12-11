@@ -74,7 +74,7 @@ def update_patient():
            print("Invalid choice!")
 
        if choice in ["1", "2", "3", "4", "5", "6"]:
-           #write the changes in json file
+           #write the changes in json file(w)
 
            print("Patient updated successfully!")
 
