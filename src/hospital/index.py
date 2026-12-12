@@ -1,12 +1,19 @@
 import sys
 import json
 import os
+import json
+import os
 from Models import Patient, Visit
+
+DATA_FILE = os.path.join(os.path.dirname(__file__), "data.json")
+
 
 DATA_FILE = os.path.join(os.path.dirname(__file__), "data.json")
 
 visits = []
 patients = []
+
+
 def display_menu():
     print("(1)View Patients Records")
     print("(2)Add Patient")
@@ -18,77 +25,87 @@ def display_menu():
     print("(8)Load Records")
     print("(9)Exit the program")
 
+
 def view_patients():
     pass
 
+
 def add_patient():
     pass
+
 
 def remove_patient():
     pass
 
 
+# UPDATE PATIENT
 def update_patient():
     patient_id = input("Enter Patient ID: ")
-   filename = patient_id + ".json"
 
-   import os
+    if not patient_id.isdecimal():
+        print("Invalid patient ID!")
+        return
 
-   if os.path.exists(filename):
+    patient_id = int(patient_id)
 
-       #open json file as areding(r)
+    for patient in patients:
+        if patient.patientId == patient_id:
 
-       print(patient)
+            print("Patient name:", patient.patientName)
 
-       print("\nWhat do you want to update?")
-       print("1. Full Name")
-       print("2. Age")
-       print("3. Phone")
-       print("4. Email")
-       print("5. Address")
-       print("6. Health State")
+            print("\nWhat do you want to update?")
+            print("1. Full Name")
+            print("2. Age")
+            print("3. Phone")
+            print("4. Email")
+            print("5. Address")
+            print("6. Health State")
 
-       choice = input("Enter your choice: ")
+            choice = input("Enter your choice: ")
 
-       if choice == "1":
-           new_name = input("Enter new name: ")
-           if new_name.strip():
-               patient["fallname"] = new_name
+            if choice == "1":
+                new_name = input("Enter new name: ")
 
-       elif choice == "2":
-           new_age = input("Enter new age: ")
-           if new_age.isdigit() and 0 < int(new_age) < 120:
-               patient["age"] = int(new_age)
-           else:
-               print("Invalid age!")
+                if new_name.strip():
+                    patient.patientName = new_name
+                else:
+                    print("Invalid name!")
+                    return
 
-       elif choice == "3":
-           patient["phone"] = input("Enter new phone: ")
+            elif choice == "2":
+                new_age = input("Enter new age: ")
 
-       elif choice == "4":
-           new_email = input("Enter new email: ")
-           patient["email"] = new_email
+                if new_age.isdecimal() and 0 < int(new_age) < 120:
+                    patient.age = int(new_age)
+                else:
+                    print("Invalid age!")
+                    return
 
-       elif choice == "5":
-           patient["address"] = input("Enter new address: ")
+            elif choice == "3":
+                patient.phoneNumber = input("Enter new phone: ")
 
-       elif choice == "6":
-           patient["health_state"] = input("Enter new health state: ")
+            elif choice == "4":
+                new_email = input("Enter new email: ")
+                patient.email = new_email
 
-       else:
-           print("Invalid choice!")
+            elif choice == "5":
+                patient.address = input("Enter new address: ")
 
-       if choice in ["1", "2", "3", "4", "5", "6"]:
-           #write the changes in json file(w)
+            elif choice == "6":
+                patient.healthStatus = input("Enter new health state: ")
 
-           print("Patient updated successfully!")
+            else:
+                print("Invalid choice!")
+                return
 
-   else:
-       print("Patient not found!")
+            print("Patient updated successfully!")
+            return
+
+    print("Patient not found!")
 
 
+# YOUR ROLE: VIEW VISIT HISTORY
 def view_visit_history():
-    pass
     patient_id = input("Enter patient ID: ")
 
     if not patient_id.isdecimal():
@@ -104,9 +121,9 @@ def view_visit_history():
     patient_found = False
 
     for patient in patients:
-        if patient.id == patient_id:
+        if patient.patientId == patient_id:
             patient_found = True
-            print("Patient name:", patient.name)
+            print("Patient name:", patient.patientName)
             break
 
     if patient_found == False:
@@ -116,14 +133,16 @@ def view_visit_history():
     visit_count = 0
 
     for visit in visits:
-        if visit.patient_id == patient_id:
+        if visit.patientId == patient_id:
             visit_count += 1
 
             print("--------------------")
             print("Visit number:", visit_count)
-            print("Date:", visit.date)
-            print("Reason:", visit.reason)
-            print("Notes:", visit.notes)
+            print("Visit ID:", visit.visitId)
+            print("Visitor name:", visit.visitorName)
+            print("Date:", visit.visitDate)
+            print("Reason:", visit.visitReason)
+            print("Notes:", visit.visitNotes)
 
     if visit_count == 0:
         print("No visit history found.")
@@ -131,8 +150,9 @@ def view_visit_history():
         print("--------------------")
         print("Total visits:", visit_count)
 
+
+# YOUR ROLE: ADD VISIT
 def add_visit():
-    pass
     patient_id = input("Enter patient ID: ")
 
     if not patient_id.isdecimal():
@@ -146,7 +166,7 @@ def add_visit():
         return
 
     for patient in patients:
-        if patient.id == patient_id:
+        if patient.patientId == patient_id:
 
             while True:
                 date = input("Enter visit date (DD/MM/YYYY): ")
@@ -170,9 +190,15 @@ def add_visit():
                 print("Reason cannot be empty.")
                 reason = input("Enter visit reason: ")
 
+            visitor_name = input("Enter visitor name: ")
+
+            while visitor_name.strip() == "":
+                print("Visitor name cannot be empty.")
+                visitor_name = input("Enter visitor name: ")
+
             notes = input("Enter visit notes (optional): ")
 
-            visit = Visit(patient_id, date, reason, notes)
+            visit = Visit(patient_id, reason, visitor_name, date, notes)
             visits.append(visit)
 
             print("Visit added successfully!")
@@ -181,6 +207,7 @@ def add_visit():
     print("Patient not found.")
 
 
+# FRIEND'S ROLE: SAVE RECORDS
 def save_records():
     try:
         data = {
@@ -202,6 +229,8 @@ def save_records():
     except OSError:
         print("Error saving records.")
 
+
+# FRIEND'S ROLE: LOAD RECORDS
 def load_records():
     try:
         with open(DATA_FILE, "r") as file:
@@ -210,7 +239,6 @@ def load_records():
         loaded_patients = []
         loaded_visits = []
 
-        # Load patients
         for p in data["patients"]:
             patient = Patient(
                 p["patientName"],
@@ -226,7 +254,6 @@ def load_records():
 
             loaded_patients.append(patient)
 
-        # Load visits
         for v in data["visits"]:
             visit = Visit(
                 v["patientId"],
@@ -239,7 +266,6 @@ def load_records():
 
             loaded_visits.append(visit)
 
-        # Replace existing records
         patients.clear()
         visits.clear()
 
@@ -264,9 +290,9 @@ def load_records():
         print("Error loading records.")
 
 
-
 def handle_choices():
     choice = input()
+
     match choice:
         case "1":
             view_patients()
@@ -289,12 +315,15 @@ def handle_choices():
         case _:
             print("Invalid options, Please try again.")
 
+
 def main():
+    load_records()
+
     load_records()
 
     while True:
         display_menu()
         handle_choices()
-
+        
 if __name__ == "__main__":
     main()
