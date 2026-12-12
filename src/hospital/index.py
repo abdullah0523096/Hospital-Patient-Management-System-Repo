@@ -35,7 +35,42 @@ def add_patient():
 
 
 def remove_patient():
-    pass
+    patient_id = input("Enter Patient ID: ")
+
+    if not patient_id.isdecimal():
+        print("Invalid patient ID!")
+        return
+
+    patient_id = int(patient_id)
+
+    for patient in patients:
+        if patient.patientId == patient_id:
+
+            print("Patient name:", patient.patientName)
+
+            confirm = input("Are you sure you want to remove this patient? (y/n): ")
+
+            if confirm != "y" and confirm != "Y":
+                print("Removal cancelled.")
+                return
+
+            patients.remove(patient)
+
+            remaining_visits = []
+
+            for visit in visits:
+                if visit.patientId != patient_id:
+                    remaining_visits.append(visit)
+
+            visits.clear()
+
+            for visit in remaining_visits:
+                visits.append(visit)
+
+            print("Patient removed successfully!")
+            return
+
+    print("Patient not found!")
 
 
 def update_patient():
