@@ -25,62 +25,68 @@ def display_menu():
     print("(8)Load Records")
     print("(9)Exit the program")
 
+def view_patients(): 
 
-def view_patients():    
     while True:
-        try:
-            with open("data.json", "r") as file:
-                patients = json.load(file)
-
-        except (FileNotFoundError, json.JSONDecodeError):
-            patients = []
         print("\n========== VIEW PATIENTS ==========")
         print("1. View all patients")
         print("2. Search for a patient")
         print("0. Back to main menu")
-        choice = input("\nEnter your choice: ")
+
+        choice = input("\nEnter your choice: ").strip()
+
         if choice == "1":
             if not patients:
                 print("\nNo patients found.")
                 continue
+
             print("\n========== ALL PATIENTS ==========")
-            for patient in patients:
-                print("------------------------------")
-                print(f"ID      : {patient['patientId']}")
-                print(f"Name    : {patient['patientName']}")
-                print(f"Email    : {patient['email']}")
-                print(f"Age     : {patient['age']}")
-                print(f"Gender  : {patient['gender']}")
-                print(f"Address  : {patient['address']}")
-                print(f"Phone   : {patient['phoneNumber']}")
-                print(f"Emergency Contact   : {patient['emergencyContanct']}")
-                print(f"Status : {patient['healthStatus']}")
+
+            results = patients
+
         elif choice == "2":
+            if not patients:
+                print("\nNo patients found.")
+                continue
+
             search_name = input("\nEnter patient name: ").strip().lower()
+
+            if not search_name:
+                print("\nPlease enter a name.")
+                continue
+
             results = [
                 patient for patient in patients
                 if search_name in patient["patientName"].lower()
             ]
-            if results:
-                print("\n========== SEARCH RESULTS ==========")
-                for patient in results:
-                    print("------------------------------")
-                    print(f"ID      : {patient['patientId']}")
-                    print(f"Name    : {patient['patientName']}")
-                    print(f"Email    : {patient['email']}")
-                    print(f"Age     : {patient['age']}")
-                    print(f"Gender  : {patient['gender']}")
-                    print(f"Address  : {patient['address']}")
-                    print(f"Phone   : {patient['phoneNumber']}")
-                    print(f"Emergency Contact   : {patient['emergencyContanct']}")
-                    print(f"Status : {patient['healthStatus']}")
-            else:
+
+            if not results:
                 print("\nNo matching patient found.")
+                continue
+
+            print("\n========== SEARCH RESULTS ==========")
+
         elif choice == "0":
             print("\nReturning to main menu...")
             break
+
         else:
             print("\nInvalid choice! Try again.")
+            continue
+
+        for patient in results:
+            print("------------------------------")
+            print(f"ID                : {patient['patientId']}")
+            print(f"Name              : {patient['patientName']}")
+            print(f"Email             : {patient['email']}")
+            print(f"Age               : {patient['age']}")
+            print(f"Gender            : {patient['gender']}")
+            print(f"Address           : {patient['address']}")
+            print(f"Phone             : {patient['phoneNumber']}")
+            print(f"Emergency Contact : {patient['emergencyContact']}")
+            print(f"Status            : {patient['healthStatus']}")
+
+        print("------------------------------")
             
 
 
