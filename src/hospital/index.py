@@ -57,7 +57,7 @@ def view_patients():
 
             results = [
                 patient for patient in patients
-                if search_name in patient["patientName"].lower()
+                if search_name in patient.patientName.lower()
             ]
 
             if not results:
@@ -76,15 +76,15 @@ def view_patients():
 
         for patient in results:
             print("------------------------------")
-            print(f"ID                : {patient['patientId']}")
-            print(f"Name              : {patient['patientName']}")
-            print(f"Email             : {patient['email']}")
-            print(f"Age               : {patient['age']}")
-            print(f"Gender            : {patient['gender']}")
-            print(f"Address           : {patient['address']}")
-            print(f"Phone             : {patient['phoneNumber']}")
-            print(f"Emergency Contact : {patient['emergencyContact']}")
-            print(f"Status            : {patient['healthStatus']}")
+            print(f"ID                : {patient.patientId}")
+            print(f"Name              : {patient.patientName}")
+            print(f"Email             : {patient.email}")
+            print(f"Age               : {patient.age}")
+            print(f"Gender            : {patient.gender}")
+            print(f"Address           : {patient.address}")
+            print(f"Phone             : {patient.phoneNumber}")
+            print(f"Emergency Contact : {patient.emergencyContact}")
+            print(f"Status            : {patient.healthStatus}")
 
         print("------------------------------")
             
