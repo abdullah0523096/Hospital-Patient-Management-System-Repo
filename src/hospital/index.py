@@ -314,8 +314,6 @@ def handle_choices():
 def main():
     load_records()
 
-    load_records()
-
     while True:
         display_menu()
         handle_choices()
