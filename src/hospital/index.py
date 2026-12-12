@@ -38,7 +38,6 @@ def remove_patient():
     pass
 
 
-# UPDATE PATIENT
 def update_patient():
     patient_id = input("Enter Patient ID: ")
 
@@ -104,7 +103,6 @@ def update_patient():
     print("Patient not found!")
 
 
-# YOUR ROLE: VIEW VISIT HISTORY
 def view_visit_history():
     patient_id = input("Enter patient ID: ")
 
@@ -151,7 +149,6 @@ def view_visit_history():
         print("Total visits:", visit_count)
 
 
-# YOUR ROLE: ADD VISIT
 def add_visit():
     patient_id = input("Enter patient ID: ")
 
@@ -207,7 +204,6 @@ def add_visit():
     print("Patient not found.")
 
 
-# FRIEND'S ROLE: SAVE RECORDS
 def save_records():
     try:
         data = {
@@ -230,7 +226,6 @@ def save_records():
         print("Error saving records.")
 
 
-# FRIEND'S ROLE: LOAD RECORDS
 def load_records():
     try:
         with open(DATA_FILE, "r") as file:
