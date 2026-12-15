@@ -91,7 +91,74 @@ def view_patients():
 
 
 def add_patient():
-    pass
+    print("\n========== ADD PATIENT ==========")
+
+    name = input("Enter patient name: ").strip()
+
+    while not name:
+        print("Name cannot be empty.")
+        name = input("Enter patient name: ").strip()
+
+    age = input("Enter patient age: ").strip()
+
+    while not age.isdecimal() or not 0 < int(age) < 120:
+        print("Invalid age.")
+        age = input("Enter patient age: ").strip()
+
+    age = int(age)
+
+    gender = input("Enter gender: ").strip()
+
+    while not gender:
+        print("Gender cannot be empty.")
+        gender = input("Enter gender: ").strip()
+
+    phone = input("Enter phone number: ").strip()
+
+    while not phone.isdecimal():
+        print("Invalid phone number.")
+        phone = input("Enter phone number: ").strip()
+
+    emergency = input("Enter emergency contact: ").strip()
+
+    while not emergency.isdecimal():
+        print("Invalid emergency contact.")
+        emergency = input("Enter emergency contact: ").strip()
+
+    email = input("Enter email: ").strip()
+
+    while email.count("@") != 1 or not email.split("@")[0] or "." not in email.split("@")[1] or " " in email:
+        print("Invalid email address.")
+        email = input("Enter email: ").strip()
+
+    address = input("Enter address: ").strip()
+
+    while not address:
+        print("Address cannot be empty.")
+        address = input("Enter address: ").strip()
+
+    health_status = input("Enter health status: ").strip()
+
+    while not health_status:
+        print("Health status cannot be empty.")
+        health_status = input("Enter health status: ").strip()
+
+    patient = Patient(
+        name,
+        phone,
+        emergency,
+        email,
+        age,
+        address,
+        health_status,
+        gender
+    )
+
+    patients.append(patient)
+
+    print("\nPatient added successfully!")
+    print("Patient name:", patient.patientName)
+    print("Patient ID:", patient.patientId)
 
 
 def remove_patient():
